@@ -14,7 +14,7 @@ summary: 'Suivez quelques étapes pour installer NetApp Data Classification sur 
 
 
 [role="lead"]
-Utilisez le mode privé pour installer NetApp Data Classification sur un hôte Linux dans un site sur site sans accès Internet. Ce déploiement utilise un script d'installation et maintient l'instance Data Classification déconnectée de la couche SaaS de la NetApp Console, vous permettant d'analyser des sources de données locales dans un environnement isolé.
+Utilisez le mode privé pour installer NetApp Data Classification sur un hôte Linux dans un site sur site sans accès Internet (également appelé installation hors ligne ou site isolé). Ce déploiement utilise un script d'installation et maintient l'instance Data Classification déconnectée de la couche SaaS de la NetApp Console, vous permettant d'analyser des sources de données locales dans un environnement isolé.
 
 link:https://docs.netapp.com/us-en/console-setup-admin/concept-modes.html["Découvrez les différents modes de déploiement de l'agent Console et de Data Classification"^].
 
@@ -28,7 +28,7 @@ Le script d'installation de NetApp Data Classification vérifie si le système e
 [[supported-data-sources]]
 == Sources de données prises en charge
 
-Lorsqu'il est installé en mode privé (parfois appelé site « hors ligne » ou « dark »), Data Classification ne peut analyser que les données provenant de sources de données également locales au site sur site. À ce jour, Data Classification peut analyser les sources de données *locales* suivantes :
+Lorsqu'il est installé en mode privé, NetApp Data Classification ne peut analyser que les données provenant de sources de données également locales au site sur site. Actuellement, NetApp Data Classification peut analyser les sources de données *locales* suivantes :
 
 * Systèmes ONTAP sur site
 * Schémas de bases de données
@@ -40,6 +40,8 @@ Il n'existe actuellement aucune prise en charge pour l'analyse de Cloud Volumes 
 
 [[limitations]]
 == Limites
+
+La migration de l'agent Console vers un autre hôte n'est pas prise en charge lorsque NetApp Data Classification est déployé sur un agent Console. Si vous avez besoin de NetApp Data Classification sur un autre agent Console dans un site isolé, déployez un nouvel agent Console et une nouvelle instance de NetApp Data Classification sur le nouvel hôte.
 
 La plupart des fonctionnalités de classification des données fonctionnent lorsqu'elles sont déployées sur un site sans accès à Internet. Cependant, certaines fonctionnalités qui nécessitent un accès à Internet ne sont pas prises en charge, par exemple :
 

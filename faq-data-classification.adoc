@@ -18,95 +18,91 @@ Utilisez cette FAQ pour trouver rapidement des réponses aux questions courantes
 
 
 
-[[netapp-data-classification]]
-== NetApp Data Classification
+[[data-classification-basics]]
+== Principes de base de la classification des données
 
-Les questions suivantes fournissent une compréhension générale de la classification des données.
-
-
-
-[[how-does-data-classification-work]]
-=== Comment fonctionne la classification des données ?
-
+.Comment fonctionne la classification des données ?
 Data Classification ajoute une couche supplémentaire d'IA à votre système NetApp Console et à vos systèmes de stockage. Elle analyse ensuite les données sur les volumes, les compartiments, les bases de données et autres comptes de stockage, puis indexe les informations sur les données qu'elle trouve. Data Classification exploite à la fois l'intelligence artificielle et le traitement automatique du langage naturel, contrairement aux solutions alternatives qui sont généralement basées sur les expressions régulières et la correspondance de modèles.
 
 La classification des données utilise l'IA pour fournir une compréhension contextuelle des données, permettant une détection et une classification précises. Elle est pilotée par l'IA car elle est conçue pour les types et volumes de données modernes. Elle comprend également le contexte des données afin d'offrir une découverte et une classification solides et précises.
 
 link:concept-classification.html["En savoir plus sur le fonctionnement de la classification des données"] .
 
-
-
-[[does-data-classification-have-a-rest-api-and-does-it-work-with-third-party-tools]]
-=== Data Classification dispose-t-il d'une API REST et fonctionne-t-il avec des outils tiers ?
-
+.Data Classification dispose-t-il d'une API REST et fonctionne-t-il avec des outils tiers ?
 Oui, Data Classification dispose d'une API REST pour les fonctionnalités prises en charge dans la version Data Classification qui fait partie de la plate-forme principale de la console. Voir link:api-classification.html["Documentation API"] .
 
-
-
-[[is-data-classification-available-through-the-cloud-marketplaces]]
-=== La classification des données est-elle disponible via les places de marché cloud ?
-
+.La classification des données est-elle disponible via les places de marché cloud ?
 La classification des données fait partie des fonctionnalités principales de la NetApp Console. Vous n'avez pas besoin de déployer la classification des données depuis une place de marché cloud.
 
-
-
-[[data-classification-scanning-and-analytics]]
-== Classification des données, numérisation et analyse
-
-Les questions suivantes concernent les performances d’analyse de la classification des données et les analyses.
+.Combien coûte la classification des données ?
+La classification des données est une fonctionnalité principale de la NetApp Console .  Ce n'est pas facturé.
 
 
 
-[[how-often-does-data-classification-scan-my-data]]
-=== À quelle fréquence Data Classification analyse-t-il mes données ?
+[[console-agent-deployment]]
+== Déploiement de l'agent de console
 
-Bien que l'analyse initiale de vos données puisse prendre un peu de temps, les analyses suivantes inspectent uniquement les modifications incrémentielles, ce qui réduit les temps d'analyse du système.  La classification des données analyse vos données en continu de manière circulaire, six référentiels à la fois, de sorte que toutes les données modifiées sont classées très rapidement.
+Les questions suivantes concernent l’agent de console.
 
-link:task-scanning-overview.html["Découvrez comment fonctionnent les analyses"] .
+.Qu'est-ce que l'agent Console ?
+L'agent de console est un logiciel exécuté sur une instance de calcul au sein de votre compte cloud ou sur site, qui permet à la NetApp Console de gérer en toute sécurité les ressources cloud.  Vous devez déployer un agent de console pour utiliser la classification des données.
 
-La classification des données analyse les bases de données une seule fois par jour ; les bases de données ne sont pas analysées en continu comme les autres sources de données.
+.Où l’agent de console doit-il être installé ?
+Lors de l'analyse des données, l'agent NetApp Console doit être installé aux emplacements suivants :
 
-Les analyses de données ont un impact négligeable sur vos systèmes de stockage et sur vos données.
-
-
-
-[[does-scan-performance-vary]]
-=== Les performances de numérisation varient-elles ?
-
-Les performances d'analyse peuvent varier en fonction de la bande passante du réseau et de la taille moyenne des fichiers dans votre environnement. Elles peuvent également dépendre de la taille et de l'emplacement du système hôte (c'est-à-dire, s'il se trouve dans le cloud ou sur site). Voir link:concept-classification.html["L'instance de classification des données"] et link:task-deploy-overview.html["Déploiement de la classification des données"] pour plus d'informations.
-
-Lors de l'ajout initial de nouvelles sources de données, vous pouvez également choisir d'effectuer uniquement une analyse de mappage ou une analyse complète. Le mappage peut être effectué sur vos sources de données très rapidement car il n'accède pas aux fichiers pour voir les données à l'intérieur. link:task-scanning-overview.html["Comprendre la différence entre une analyse de cartographie et une analyse de classification"].
+* Pour Cloud Volumes ONTAP dans AWS ou Amazon FSx pour ONTAP: l'agent de console se trouve dans AWS.
+* Pour Cloud Volumes ONTAP dans Azure ou dans Azure NetApp Files : l’agent de console se trouve dans Azure.
+* Pour Cloud Volumes ONTAP dans GCP : l’agent de console est dans GCP.
+* Pour les systèmes ONTAP sur site : l’agent de console est sur site.
 
 
+Si vous avez des données à ces emplacements, vous devrez peut-être utiliser https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html#when-to-use-multiple-connectors["plusieurs agents de console"^] .
 
-[[can-i-search-my-data-using-data-classification]]
-=== Puis-je rechercher mes données à l’aide de la classification des données ?
+.La classification des données nécessite-t-elle l’accès à des informations d’identification ?
+La classification des données elle-même ne récupère pas les informations d'identification de stockage.  Au lieu de cela, ils sont stockés dans l’agent de la console.
 
-La classification des données offre des capacités de recherche étendues qui facilitent la recherche d'un fichier ou d'un élément de données spécifique dans toutes les sources connectées.  La classification des données permet aux utilisateurs de rechercher plus en profondeur que ce que reflètent les métadonnées.  Il s’agit d’un service indépendant de la langue qui peut également lire les fichiers et analyser une multitude de types de données sensibles, tels que les noms et les identifiants.  Par exemple, les utilisateurs peuvent effectuer des recherches dans les magasins de données structurés et non structurés pour trouver des données qui peuvent avoir fui des bases de données vers les fichiers utilisateur, en violation de la politique de l'entreprise.  Les recherches peuvent être enregistrées pour plus tard et des politiques peuvent être créées pour rechercher et agir sur les résultats à une fréquence définie.
+La classification des données utilise les informations d’identification du plan de données, par exemple les informations d’identification CIFS pour monter les partages avant l’analyse.
 
-Une fois les fichiers d'intérêt trouvés, les caractéristiques peuvent être répertoriées, notamment les balises, le compte système, le bucket, le chemin du fichier, la catégorie (à partir de la classification), la taille du fichier, la dernière modification, l'état de l'autorisation, les doublons, le niveau de sensibilité, les données personnelles, les types de données sensibles dans le fichier, le propriétaire, le type de fichier, la taille du fichier, l'heure de création, le hachage du fichier, si les données ont été attribuées à une personne recherchant son attention, et plus encore.  Des filtres peuvent être appliqués pour éliminer les caractéristiques qui ne sont pas pertinentes.
-
-Data Classification dispose également d'un contrôle d'accès basé sur les rôles (RBAC) pour permettre le déplacement ou la suppression des fichiers, si les autorisations appropriées sont présentes.  Si les autorisations appropriées ne sont pas présentes, les tâches peuvent être attribuées à une personne de l’organisation qui dispose des autorisations appropriées.
+.La communication entre le service et l’agent de la console utilise-t-elle HTTP ?
+Oui, Data Classification communique avec l'agent de la console via HTTP.
 
 
 
-[[if-i-restart-my-vm-during-scans-what-is-the-impact-on-the-scan]]
-=== Si vous redémarrez votre machine virtuelle pendant les analyses, quel sera l'impact sur l'analyse ?
+[[data-classification-deployment]]
+== Déploiement de la classification des données
 
-Les analyses persistent. Si vous redémarrez une machine virtuelle pendant l'exécution d'analyses, celles-ci reprennent là où elles s'étaient arrêtées après le redémarrage réussi de la machine virtuelle.
+Les questions suivantes concernent l’instance distincte de classification des données.
+
+.Quels modèles de déploiement la classification des données prend-elle en charge ?
+La NetApp Console vous permet d’analyser et de générer des rapports sur les systèmes, quel que soit leur emplacement, y compris sur site, dans le cloud ou dans des environnements hybrides. NetApp Data Classification est généralement déployé selon un modèle SaaS, dans lequel le service est activé via l’interface de la Console et ne nécessite aucune installation matérielle ou logicielle. Même dans ce mode de déploiement « click-and-run », la gestion des données peut être effectuée, que les magasins de données soient sur site ou dans le cloud public.
+
+.Quel type d’instance ou de machine virtuelle est requis pour la classification des données ?
+Quandlink:task-deploy-cloud-compliance.html["déployé dans le cloud"] :
+
+* Dans AWS, la classification des données s'exécute sur une instance m6i.4xlarge avec un disque GP2 de 500 GiB.
+* Dans Azure, la classification des données s’exécute sur une machine virtuelle Standard_D16s_v3 avec un disque de 500 Gio.
+* Dans GCP, la classification des données s'exécute sur une machine virtuelle n2-standard-16 avec un disque persistant standard de 500 Gio.
+
+
+link:concept-classification.html["En savoir plus sur le fonctionnement de la classification des données"] .
+
+.Puis-je déployer la classification des données sur mon propre hôte ?
+Oui. Vous pouvez installer le logiciel de classification des données sur un hôte Linux disposant d'un accès Internet sur votre réseau ou dans le cloud.  Tout fonctionne de la même manière et vous continuez à gérer votre configuration d’analyse et vos résultats via la console.  Voirlink:task-deploy-compliance-onprem.html["Déploiement de la classification des données sur site"] pour la configuration système requise et les détails d'installation.
+
+.Qu'en est-il des sites sécurisés sans accès Internet ?
+Oui, c'est également pris en charge.  Tu peuxlink:task-deploy-compliance-dark-site.html["déployer la classification des données sur un site local qui n'a pas d'accès Internet"] pour des sites entièrement sécurisés.
+
+.Puis-je migrer l'agent de la Console ou l'instance de NetApp Data Classification vers un autre hôte dans un déploiement de site sombre ?
+Non. La migration de l'agent Console vers un autre hôte n'est pas prise en charge lorsque NetApp Data Classification est déployé sur un agent Console. Si vous avez besoin de NetApp Data Classification sur un autre agent Console dans un site isolé, déployez un nouvel agent Console et une nouvelle instance de NetApp Data Classification sur le nouvel hôte.
 
 
 
-[[data-classification-management-and-privacy]]
-== Gestion de la classification des données et confidentialité
+[[data-classification-management]]
+== Gestion de la classification des données
 
-Les questions suivantes fournissent des informations sur la gestion des paramètres de classification des données et de confidentialité.
+Les questions suivantes fournissent des informations sur la gestion de NetApp Data Classification.
 
-
-
-[[how-do-i-enable-or-disable-data-classification]]
-=== Comment activer ou désactiver la classification des données ?
-
+.Comment activer ou désactiver la classification des données ?
 Vous devez d’abord déployer une instance de classification des données dans la console ou sur un système local.  Une fois l'instance en cours d'exécution, vous pouvez activer le service sur les systèmes, bases de données et autres sources de données existants à partir de l'onglet *Configuration* ou en sélectionnant un système spécifique. link:task-getting-started-compliance.html["Apprenez comment démarrer"] .
 
 
@@ -116,48 +112,28 @@ Vous pouvez désactiver la classification des données pour qu'elle analyse un s
 
 Pour supprimer complètement l'instance de NetApp Data Classification, supprimez manuellement l'instance de NetApp Data Classification depuis le portail de votre fournisseur de cloud ou depuis votre emplacement sur site.
 
-
-
-[[can-the-service-exclude-scanning-data-in-certain-directories]]
-=== Le service peut-il exclure l’analyse des données dans certains répertoires ?
-
+.Le service peut-il exclure l’analyse des données dans certains répertoires ?
 Oui. Si vous souhaitez que la classification des données exclue les données d'analyse qui résident dans certains répertoires de sources de données, vous pouvez fournir cette liste au moteur de classification.  Une fois cette modification appliquée, la classification des données exclura les données d’analyse dans les répertoires spécifiés. link:task-exclude-scan-paths.html["Apprendre encore plus"] .
 
-
-
-[[are-snapshots-that-reside-on-ontap-volumes-scanned]]
-=== Les instantanés résidant sur les volumes ONTAP sont-ils analysés ?
-
+.Les instantanés résidant sur les volumes ONTAP sont-ils analysés ?
 Non. La classification des données n’analyse pas les instantanés car le contenu est identique au contenu du volume.
 
-
-
-[[what-happens-if-data-tiering-is-enabled-on-your-ontap-volumes]]
-=== Que se passe-t-il si la hiérarchisation des données est activée sur vos volumes ONTAP ?
-
+.Que se passe-t-il si la hiérarchisation des données est activée sur vos volumes ONTAP ?
 Lorsque la classification des données analyse des volumes contenant des données froides stockées dans un stockage objet à l'aide d'analyses uniquement cartographiques, elle analyse toutes les données : celles présentes sur les disques locaux et les données froides stockées dans un stockage objet. Ceci est également valable pour les produits non-NetApp qui implémentent la hiérarchisation.
 
 L'analyse cartographique seule ne réchauffe pas les données froides : elles restent froides et demeurent dans le stockage d'objets. En revanche, si vous effectuez l'analyse complète, certaines configurations peuvent réchauffer les données froides.
 
 
 
-[[types-of-source-systems-and-data-types]]
-== Types de systèmes sources et types de données
+[[source-systems-and-data-types]]
+== Systèmes sources et types de données
 
 Les questions suivantes concernent les types de stockage qui peuvent être analysés et les types de données analysées.
 
-
-
-[[are-there-any-restrictions-when-deployed-in-a-government-region]]
-=== Existe-t-il des restrictions lors d’un déploiement dans une région gouvernementale ?
-
+.Existe-t-il des restrictions lors d’un déploiement dans une région gouvernementale ?
 La classification des données est prise en charge lorsque l'agent de console est déployé dans une région gouvernementale (AWS GovCloud, Azure Gov ou Azure DoD) - également appelée « mode restreint ».
 
-
-
-[[what-data-sources-can-i-scan-if-i-install-data-classification-in-a-site-without-internet-access]]
-=== Quelles sources de données puis-je analyser si j'installe Data Classification sur un site sans accès Internet ?
-
+.Quelles sources de données puis-je analyser si j'installe Data Classification sur un site sans accès Internet ?
 La classification des données ne peut analyser que les données provenant de sources de données locales sur le site local.  À l'heure actuelle, la classification des données peut analyser les sources de données locales suivantes en « mode privé » – également appelé site « dark » :
 
 * Systèmes ONTAP sur site
@@ -165,29 +141,21 @@ La classification des données ne peut analyser que les données provenant de so
 * Stockage d'objets utilisant le protocole Simple Storage Service (S3)
 
 
-
-
-[[which-file-types-are-supported]]
-=== Quels types de fichiers sont pris en charge ?
-
+.Quels types de fichiers sont pris en charge ?
 La classification des données analyse tous les fichiers pour obtenir des informations sur les catégories et les métadonnées et affiche tous les types de fichiers dans la section Types de fichiers du tableau de bord.
 
 Lorsque la classification des données détecte des informations personnelles identifiables (IPI), ou lorsqu'elle effectue une recherche DSAR, seuls les formats de fichiers suivants sont pris en charge :
 
 `+.CSV, .DCM, .DOC, .DOCX, .JSON, .PDF, .PPTX, .RTF, .TXT, .XLS, .XLSX, Docs, Sheets, and Slides+`
 
-
-
-[[what-kinds-of-data-and-metadata-does-data-classification-capture]]
-=== Quels types de données et de métadonnées la classification des données capture-t-elle ?
-
+.Quels types de données et de métadonnées la classification des données capture-t-elle ?
 La classification des données vous permet d'effectuer une analyse cartographique uniquement ou une analyse complète de vos sources de données. Les analyses cartographiques uniquement offrent un aperçu général de vos données, tandis que les analyses complètes permettent une exploration approfondie de vos données. Les analyses cartographiques uniquement peuvent être effectuées très rapidement sur vos sources de données car elles n'accèdent pas aux fichiers pour voir les données à l'intérieur.
 
-* *Analyse de mappage de données (Analyse de mappage uniquement)* : la classification des données analyse uniquement les métadonnées.  Ceci est utile pour la gestion et la gouvernance globales des données, la définition rapide de la portée des projets, les très grands domaines et la priorisation.  Le mappage des données est basé sur les métadonnées et est considéré comme une analyse *rapide*.
+* *Analyse cartographique uniquement* : NetApp Data Classification analyse uniquement les métadonnées. Cela est utile pour la gestion des données et la gouvernance globales, la définition rapide du périmètre d’un projet, les très grands ensembles et la priorisation. La cartographie des données est basée sur les métadonnées et est considérée comme une analyse *rapide*.
 +
 Après une analyse rapide, vous pouvez générer un rapport de mappage de données.  Ce rapport est un aperçu des données stockées dans vos sources de données d'entreprise pour vous aider à prendre des décisions concernant l'utilisation des ressources, la migration, la sauvegarde, la sécurité et les processus de conformité.
 
-* *Analyse approfondie de la classification des données (analyse complète)* : Data Classification analyse les données à l'aide de protocoles standard et d'autorisations en lecture seule dans l'ensemble de vos environnements. Certains fichiers sont ouverts et analysés pour détecter des données sensibles liées à l’activité de l’entreprise, des informations privées et des problèmes liés aux ransomwares.
+* *Analyse complète* : NetApp Data Classification analyse les données à l’aide de protocoles standard et d’autorisations en lecture seule dans l’ensemble de vos environnements. Les fichiers sélectionnés sont ouverts et analysés afin de détecter les données sensibles liées à l’entreprise, les informations privées et les problèmes liés aux ransomwares.
 +
 Après une analyse complète, vous pouvez appliquer de nombreuses fonctionnalités supplémentaires de classification des données à vos données, telles que l'affichage et l'affinage des données dans la page Enquête sur les données, la recherche de noms dans les fichiers, la copie, le déplacement et la suppression des fichiers sources, et bien plus encore.
 
@@ -199,140 +167,57 @@ La classification des données peut identifier de nombreux types de données pri
 
 
 
-[[can-i-limit-data-classification-information-to-specific-users]]
-=== Puis-je limiter les informations de classification des données à des utilisateurs spécifiques ?
+[[data-classification-scanning-and-analytics]]
+== Classification des données, numérisation et analyse
 
+Les questions suivantes concernent les performances d’analyse de la classification des données et les analyses.
+
+.À quelle fréquence Data Classification analyse-t-il mes données ?
+Bien que l'analyse initiale de vos données puisse prendre un peu de temps, les analyses suivantes inspectent uniquement les modifications incrémentielles, ce qui réduit les temps d'analyse du système.  La classification des données analyse vos données en continu de manière circulaire, six référentiels à la fois, de sorte que toutes les données modifiées sont classées très rapidement.
+
+link:task-scanning-overview.html["Découvrez comment fonctionnent les analyses"] .
+
+La classification des données analyse les bases de données une seule fois par jour ; les bases de données ne sont pas analysées en continu comme les autres sources de données.
+
+Les analyses de données ont un impact négligeable sur vos systèmes de stockage et sur vos données.
+
+.Les performances de numérisation varient-elles ?
+Les performances d'analyse peuvent varier en fonction de la bande passante du réseau et de la taille moyenne des fichiers dans votre environnement. Elles peuvent également dépendre de la taille et de l'emplacement du système hôte (c'est-à-dire, s'il se trouve dans le cloud ou sur site). Voir link:concept-classification.html["L'instance de classification des données"] et link:task-deploy-overview.html["Déploiement de la classification des données"] pour plus d'informations.
+
+Lors de l'ajout initial de nouvelles sources de données, vous pouvez également choisir d'effectuer uniquement une analyse de mappage ou une analyse complète. Le mappage peut être effectué sur vos sources de données très rapidement car il n'accède pas aux fichiers pour voir les données à l'intérieur. link:task-scanning-overview.html["Comprendre la différence entre une analyse de cartographie et une analyse de classification"].
+
+.Puis-je rechercher mes données à l’aide de la classification des données ?
+La classification des données offre des capacités de recherche étendues qui facilitent la recherche d'un fichier ou d'un élément de données spécifique dans toutes les sources connectées.  La classification des données permet aux utilisateurs de rechercher plus en profondeur que ce que reflètent les métadonnées.  Il s’agit d’un service indépendant de la langue qui peut également lire les fichiers et analyser une multitude de types de données sensibles, tels que les noms et les identifiants.  Par exemple, les utilisateurs peuvent effectuer des recherches dans les magasins de données structurés et non structurés pour trouver des données qui peuvent avoir fui des bases de données vers les fichiers utilisateur, en violation de la politique de l'entreprise.  Les recherches peuvent être enregistrées pour plus tard et des politiques peuvent être créées pour rechercher et agir sur les résultats à une fréquence définie.
+
+Une fois les fichiers d'intérêt trouvés, les caractéristiques peuvent être répertoriées, notamment les balises, le compte système, le bucket, le chemin du fichier, la catégorie (à partir de la classification), la taille du fichier, la dernière modification, l'état de l'autorisation, les doublons, le niveau de sensibilité, les données personnelles, les types de données sensibles dans le fichier, le propriétaire, le type de fichier, la taille du fichier, l'heure de création, le hachage du fichier, si les données ont été attribuées à une personne recherchant son attention, et plus encore.  Des filtres peuvent être appliqués pour éliminer les caractéristiques qui ne sont pas pertinentes.
+
+Data Classification dispose également d'un contrôle d'accès basé sur les rôles (RBAC) pour permettre le déplacement ou la suppression des fichiers, si les autorisations appropriées sont présentes.  Si les autorisations appropriées ne sont pas présentes, les tâches peuvent être attribuées à une personne de l’organisation qui dispose des autorisations appropriées.
+
+.Si vous redémarrez votre machine virtuelle pendant les analyses, quel sera l'impact sur l'analyse ?
+Les analyses persistent. Si vous redémarrez une machine virtuelle pendant l'exécution d'analyses, celles-ci reprennent là où elles s'étaient arrêtées après le redémarrage réussi de la machine virtuelle.
+
+
+
+[[privacy-and-data-access]]
+== Confidentialité et accès aux données
+
+Les questions suivantes concernent la gestion des données privées et l'accès aux données par NetApp Data Classification.
+
+.Puis-je limiter les informations de classification des données à des utilisateurs spécifiques ?
 Oui, la classification des données est entièrement intégrée à la NetApp Console.  Les utilisateurs de la NetApp Console ne peuvent voir que les informations des systèmes qu'ils sont autorisés à consulter en fonction de leurs autorisations.
 
 De plus, si vous souhaitez autoriser certains utilisateurs à afficher uniquement les résultats de l'analyse de classification des données sans avoir la possibilité de gérer les paramètres de classification des données, vous pouvez attribuer à ces utilisateurs le rôle *Visionneuse de classification* (lors de l'utilisation de la NetApp Console en mode standard) ou le rôle *Visionneuse de conformité* (lors de l'utilisation de la NetApp Console en mode restreint). link:concept-classification.html["Apprendre encore plus"] .
 
-
-
-[[can-anyone-access-the-private-data-sent-between-my-browser-and-data-classification]]
-=== Quelqu'un peut-il accéder aux données privées envoyées entre mon navigateur et Data Classification ?
-
+.Quelqu'un peut-il accéder aux données privées envoyées entre mon navigateur et Data Classification ?
 Non. Les données privées échangées entre votre navigateur et l'instance de Data Classification sont sécurisées par un chiffrement de bout en bout utilisant TLS 1.2, ce qui signifie que NetApp et des tiers ne peuvent pas les lire. Data Classification ne partage aucune donnée ni aucun résultat avec NetApp sauf si vous en faites la demande et approuvez l'accès.
 
 Les données analysées restent dans votre environnement.
 
-
-
-[[how-is-sensitive-data-handled]]
-=== Comment les données sensibles sont-elles traitées ?
-
+.Comment les données sensibles sont-elles traitées ?
 NetApp n'a pas accès aux données sensibles et ne les affiche pas dans l'interface utilisateur.  Les données sensibles sont masquées, par exemple, les quatre derniers chiffres sont affichés pour les informations de carte de crédit.
 
-
-
-[[where-is-the-data-stored]]
-=== Où sont stockées les données ?
-
+.Où sont stockées les données ?
 Les résultats de l'analyse sont stockés dans Elasticsearch au sein de votre instance de classification des données.
 
-
-
-[[how-is-the-data-accessed]]
-=== Comment accède-t-on aux données ?
-
+.Comment accède-t-on aux données ?
 La classification des données accède aux données stockées dans Elasticsearch via des appels API, qui nécessitent une authentification et sont cryptés à l'aide d'AES-128.  L'accès direct à Elasticsearch nécessite un accès root.
-
-
-
-[[licenses-and-costs]]
-== Licences et coûts
-
-La question suivante concerne les licences et les coûts d’utilisation de la classification des données.
-
-
-
-[[how-much-does-data-classification-cost]]
-=== Combien coûte la classification des données ?
-
-La classification des données est une fonctionnalité principale de la NetApp Console .  Ce n'est pas facturé.
-
-
-
-[[console-agent-deployment]]
-== Déploiement de l'agent de console
-
-Les questions suivantes concernent l’agent de console.
-
-
-
-[[what-is-the-console-agent]]
-=== Qu'est-ce que l'agent Console ?
-
-L'agent de console est un logiciel exécuté sur une instance de calcul au sein de votre compte cloud ou sur site, qui permet à la NetApp Console de gérer en toute sécurité les ressources cloud.  Vous devez déployer un agent de console pour utiliser la classification des données.
-
-
-
-[[where-does-the-console-agent-need-to-be-installed]]
-=== Où l’agent de console doit-il être installé ?
-
-Lors de l'analyse des données, l'agent NetApp Console doit être installé aux emplacements suivants :
-
-* Pour Cloud Volumes ONTAP dans AWS ou Amazon FSx pour ONTAP: l'agent de console se trouve dans AWS.
-* Pour Cloud Volumes ONTAP dans Azure ou dans Azure NetApp Files: l’agent de console est dans Azure.
-* Pour Cloud Volumes ONTAP dans GCP : l’agent de console est dans GCP.
-* Pour les systèmes ONTAP sur site : l’agent de console est sur site.
-
-
-Si vous avez des données à ces emplacements, vous devrez peut-être utiliser https://docs.netapp.com/us-en/console-setup-admin/concept-connectors.html#when-to-use-multiple-connectors["plusieurs agents de console"^] .
-
-
-
-[[does-data-classification-require-access-to-credentials]]
-=== La classification des données nécessite-t-elle l’accès à des informations d’identification ?
-
-La classification des données elle-même ne récupère pas les informations d'identification de stockage.  Au lieu de cela, ils sont stockés dans l’agent de la console.
-
-La classification des données utilise les informations d’identification du plan de données, par exemple les informations d’identification CIFS pour monter les partages avant l’analyse.
-
-
-
-[[does-communication-between-the-service-and-the-console-agent-use-http]]
-=== La communication entre le service et l’agent de la console utilise-t-elle HTTP ?
-
-Oui, Data Classification communique avec l'agent de la console via HTTP.
-
-
-
-[[data-classification-deployment]]
-== Déploiement de la classification des données
-
-Les questions suivantes concernent l’instance distincte de classification des données.
-
-
-
-[[what-deployment-models-does-data-classification-support]]
-=== Quels modèles de déploiement la classification des données prend-elle en charge ?
-
-La NetApp Console vous permet d’analyser et de générer des rapports sur les systèmes, quel que soit leur emplacement, y compris sur site, dans le cloud ou dans des environnements hybrides. NetApp Data Classification est généralement déployé selon un modèle SaaS, dans lequel le service est activé via l’interface de la Console et ne nécessite aucune installation matérielle ou logicielle. Même dans ce mode de déploiement « click-and-run », la gestion des données peut être effectuée, que les magasins de données soient sur site ou dans le cloud public.
-
-
-
-[[what-type-of-instance-or-vm-is-required-for-data-classification]]
-=== Quel type d’instance ou de machine virtuelle est requis pour la classification des données ?
-
-Quandlink:task-deploy-cloud-compliance.html["déployé dans le cloud"] :
-
-* Dans AWS, la classification des données s'exécute sur une instance m6i.4xlarge avec un disque GP2 de 500 GiB.
-* Dans Azure, la classification des données s’exécute sur une machine virtuelle Standard_D16s_v3 avec un disque de 500 Gio.
-* Dans GCP, la classification des données s'exécute sur une machine virtuelle n2-standard-16 avec un disque persistant standard de 500 Gio.
-
-
-link:concept-classification.html["En savoir plus sur le fonctionnement de la classification des données"] .
-
-
-
-[[can-i-deploy-the-data-classification-on-my-own-host]]
-=== Puis-je déployer la classification des données sur mon propre hôte ?
-
-Oui. Vous pouvez installer le logiciel de classification des données sur un hôte Linux disposant d'un accès Internet sur votre réseau ou dans le cloud.  Tout fonctionne de la même manière et vous continuez à gérer votre configuration d’analyse et vos résultats via la console.  Voirlink:task-deploy-compliance-onprem.html["Déploiement de la classification des données sur site"] pour la configuration système requise et les détails d'installation.
-
-
-
-[[what-about-secure-sites-without-internet-access]]
-=== Qu'en est-il des sites sécurisés sans accès Internet ?
-
-Oui, c'est également pris en charge.  Tu peuxlink:task-deploy-compliance-dark-site.html["déployer la classification des données sur un site local qui n'a pas d'accès Internet"] pour des sites entièrement sécurisés.

@@ -792,7 +792,7 @@ Les métadonnées suivantes sont extraites des fichiers lors des analyses de car
 * Nombre de fichiers
 * Taille du fichier
 * Création de fichier
-* Dernier accès au fichier
+* Dernière consultation du fichier
 * Fichier modifié pour la dernière fois
 * Heure de découverte du fichier
 * Extraction des autorisations
