@@ -65,7 +65,7 @@ Si vous avez correctement saisi les informations d'identification, un message co
 
 Vous pouvez lancer ou arrêter des analyses sur n'importe quel système à tout moment depuis le menu Configuration. Vous pouvez également passer d'une analyse cartographique uniquement à une analyse complète, et inversement.
 
-L'option *Analyser sans autorisation d'écriture* est désactivée par défaut. Cela signifie que si NetApp Data Classification ne dispose pas des autorisations d'écriture appropriées, le système n'analysera pas les fichiers, car NetApp Data Classification ne peut pas rétablir la « dernière date d'accès » à l'horodatage d'origine. Si votre système peut tolérer la modification de la dernière date d'accès, sélectionnez cette option. link:reference-collected-metadata.html#last-accessed-time-timestamp["Apprendre encore plus"^].
+L'option *Analyser sans autorisation d'écriture* est désactivée par défaut. Cela signifie que si NetApp Data Classification ne dispose pas des autorisations d'écriture appropriées, le système n'analysera pas les fichiers, car NetApp Data Classification ne peut pas rétablir la « dernière date d'accès » à l'horodatage d'origine. Si votre système peut tolérer la modification de la dernière date d'accès, sélectionnez cette option. link:reference-collected-metadata.html#last-accessed-time["Apprendre encore plus"^].
 
 
 NOTE: Les nouveaux volumes ajoutés au système ne sont analysés automatiquement que si l'analyse est activée pour tous les volumes. Si vous n'avez activé l'analyse que pour certains volumes, vous devez activer l'analyse manuellement pour le volume nouvellement ajouté.
