@@ -48,6 +48,10 @@ Avant d'utiliser le fichier OVA pour installer Data Classification, vous devez d
 
 | `DataClassification-<version>-XL.ova` | Charge de travail de production importante : 32 CPU, 128 Go de RAM, 1 To de disque | 500 millions de fichiers 
 |===
++
+
+NOTE: Le fichier OVA est une image de base et n'est pas lié à une version spécifique de Data Classification. Plusieurs versions OVA sont disponibles sur le NetApp Support Site, et vous pouvez utiliser n'importe laquelle pour déployer l'appliance. Installez la version de Data Classification souhaitée sur l'OVA dans <<Installer la classification des données,section suivante>>. Vous n'avez pas besoin d'une version OVA correspondant à votre version de Data Classification.
+
 . Ouvrez le client vSphere. Cliquez avec le bouton droit sur le cluster ou l'hôte cible, puis sélectionnez *Déployer le modèle OVF* > *Créer une VM à partir d'OVA*.
 . Téléversez le fichier OVA que vous avez téléchargé à l'étape 1.
 . Spécifiez le *nom de la machine virtuelle* ainsi que le centre de données cible, l’hôte ou le cluster et le datastore.
@@ -78,12 +82,14 @@ NOTE: Ce mot de passe sert à l'accès root, à l'accès SSH et à l'administrat
 [[install-data-classification]]
 == Installer la classification des données
 
+
+NOTE: La version du programme d'installation que vous téléchargez détermine la version de Data Classification exécutée sur l'appliance. Contrairement au fichier OVA, la version du programme d'installation est importante. Téléchargez le programme d'installation correspondant à la version de Data Classification que vous souhaitez utiliser.
+
 . Téléchargez le logiciel de classification des données depuis le link:https://mysupport.netapp.com/site/products/all/details/cloud-data-sense/downloads-tab/["Site de support NetApp"^].
 +
-Sélectionnez le fichier nommé *DATASENSE-INSTALLER-<version>.tar.gz*.
+Sélectionnez le fichier nommé *DATASENSE-INSTALLER-<version>.tar.gz*, en vérifiant que vous avez sélectionné la version appropriée. Consultez la version la plus récente dans link:whats-new.html["notes de version"].
 
-. Extrayez l'archive d'installation sur l'hôte VM en exécutant  `tar -xzf DATASENSE-INSTALLER-<version>.tar.gz`.
-. Extrayez l'archive d'installation sur la machine hôte.
+. Extrayez l'archive d'installation sur la machine hôte : `tar -xzf DATASENSE-INSTALLER-<version>.tar.gz`.
 . Dans la console, sélectionnez *Gouvernance > Classification*.
 . Sélectionnez *Déployer la classification*.
 +
